@@ -6,7 +6,7 @@
 >
 > A system where a patient uploads their own lung CT and it **reconstructs it in 3D and marks suspected nodule regions in color**. An undergraduate capstone design project that tried to tackle the problem — *"image reading takes days on average, and in the meantime the patient endures anxiety and an information gap"* — not by replacing diagnosis, but with *"a reference tool that fills the gap before and after diagnosis."* As **PM (Project Manager)** of the 6-person team **T.O.P**, I managed the schedule, progress, and task assignments, and handled data preprocessing. It is the deliverable of *Convergence Design and Project I (Capstone Design)* in the Department of Medical IT Engineering, 1st semester of 2025.
 
-![Status](https://img.shields.io/badge/status-preserved-blue) ![Year](https://img.shields.io/badge/year-2025--1-blue) ![Role](https://img.shields.io/badge/role-PM%20%2B%20Data%20Preprocessing-orange) ![Stack](https://img.shields.io/badge/Python%203.9-PyTorch%20%2B%20Streamlit-success) ![Model](https://img.shields.io/badge/model-SpiralNet%20%2B%20PointNet%20%2B%20Transformer%20%2B%20MeshCNN-red) ![Dataset](https://img.shields.io/badge/dataset-LIDC--IDRI%20(TCIA)-yellow) ![Team](https://img.shields.io/badge/team-T.O.P%20(6%EC%9D%B8)-lightgrey)
+![Status](https://img.shields.io/badge/status-preserved-blue) ![Year](https://img.shields.io/badge/year-2025--1-blue) ![Role](https://img.shields.io/badge/role-PM%20%2B%20Preprocessing%20(assist)-orange) ![Stack](https://img.shields.io/badge/Python%203.9-PyTorch%20%2B%20Streamlit-success) ![Model](https://img.shields.io/badge/model-SpiralNet%20%2B%20PointNet%20%2B%20Transformer%20%2B%20MeshCNN-red) ![Dataset](https://img.shields.io/badge/dataset-LIDC--IDRI%20(TCIA)-yellow) ![Team](https://img.shields.io/badge/team-T.O.P%20(6%EC%9D%B8)-lightgrey)
 
 ![Title](assets/screenshots/title.png)
 
@@ -36,9 +36,9 @@ To run it yourself, however, note the following:
 | **Advisor** | Prof. Song ◯◯ |
 | **Team** | **T.O.P** (Technology Of Prognosis, *"prediction technology"*) — 6 members |
 | **Members** | **PM Kim TaeKyoung (me)** / CM ◯◯◯ / QA1 ◯◯◯ / QA2 ◯◯◯ / ENG1 ◯◯◯ / ENG2 ◯◯◯ |
-| **My (KimTaeKyoung) role** | ★ **PM (overall project lead · schedule management · progress management · task assignment) + data preprocessing (DICOM → mesh → vertex)** |
+| **My (KimTaeKyoung) role** | ★ **PM (overall project lead · schedule management · progress management · task assignment) + CT data collection · helped with preprocessing** (preprocessing code implemented by ENG1 · ENG2) |
 | **My first-author deliverables** | 5 — team formation document · project proposal · initial development plan · development completion report · MS Project |
-| **AI model / Streamlit UI** | mainly ENG1 / ENG2 (not my area — see [*My Contributions*](#-my-contributions-kimtaekyoung--pm--data-preprocessing) below) |
+| **AI model / Streamlit UI** | mainly ENG1 / ENG2 (not my area — see [*My Contributions*](#-my-contributions-kimtaekyoung--pm--preprocessing-assist) below) |
 
 > 📌 This is the **first project in my portfolio where the "AI" part was completed**. Where the earlier [`MedQueue`](https://github.com/MoriochoRadio/MedQueue) (patient waiting), [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) (child safety), and [`ElderCaringApp`](https://github.com/MoriochoRadio/ElderCaringApp) (elder care) were *apps and IoT*, this project is my *first full-scale deep learning medical imaging* project and my *first PM experience*.
 
@@ -111,7 +111,7 @@ The overall pipeline is *"DICOM upload → preprocessing → 3D mesh conversion 
 └────────────────────────────┬────────────────────────────────────┘
                              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  ★ Data preprocessing (my area: src/test2.py, 12 fns, 247 ln)   │
+│  Data preprocessing (src/test2.py, 12 fns, 247 ln · ENG, I helped)│
 │  find_dicom_files → load_scan → get_pixels_hu (HU conversion)   │
 │  → resample (spacing correction) → segment_lung_mask            │
 │    (marching cubes)                                             │
@@ -150,7 +150,7 @@ The 4-branch hybrid model (`HybridSpiralNetPointNetTransformer`) detects lung no
 
 Training used `HybridLoss` (focal 0.7 / dice 0.3), which combines `AdaptiveFocalLoss`, Dice Loss, and Hard Negative Mining to cope with class imbalance.
 
-> ⚠ **Honest disclosure**: The design and training of the model architecture above were **mainly handled by ENG1 / ENG2**. My (PM) code area was data preprocessing — see [*My Contributions*](#-my-contributions-kimtaekyoung--pm--data-preprocessing) below for the detailed division of work.
+> ⚠ **Honest disclosure**: The design and training of the model architecture above were **mainly handled by ENG1 / ENG2**. I (PM) took part in CT data collection and part of the preprocessing — see [*My Contributions*](#-my-contributions-kimtaekyoung--pm--preprocessing-assist) below for the detailed division of work.
 
 ---
 
@@ -179,7 +179,7 @@ Training used `HybridLoss` (focal 0.7 / dice 0.3), which combines `AdaptiveFocal
 
 - **Dataset**: [LIDC-IDRI](https://www.cancerimagingarchive.net/collection/lidc-idri/) (Lung Image Database Consortium) — hosted by TCIA (The Cancer Imaging Archive), released by the U.S. National Cancer Institute (NCI)
 - **Split**: train : val : test = 8 : 1 : 1
-- **Preprocessing**: DICOM → HU conversion → lung segmentation (marching cubes) → 3D mesh → vertex feature `.npy` (★ my area)
+- **Preprocessing**: DICOM → HU conversion → lung segmentation (marching cubes) → 3D mesh → vertex feature `.npy` (implemented by ENG1 · ENG2, I helped)
 - **Training**: Google Colab, 46+ epochs (loss/F1 evolution preserved in [`notebooks/training_log.txt`](notebooks/training_log.txt))
 
 > 📌 The dataset is not included in the repo due to size and licensing. Download it directly from the TCIA link above and run the preprocessing code. Only a minimal sample pair for verifying that the code works is included in [`data_sample/`](data_sample/) (35 KB).
@@ -199,7 +199,7 @@ A negative recall of 19% means the model often *"predicted a nodule where there 
 
 ---
 
-## 👤 My Contributions (KimTaeKyoung · PM + Data Preprocessing)
+## 👤 My Contributions (KimTaeKyoung · PM + Preprocessing Assist)
 
 Since this was a team project, I clearly separate the parts I handled from the parts my teammates handled. Where the earlier projects (MedQueue/SchoolbusRFID/ElderCaringApp) were *"an engineer owning a specific module,"* this project was my first experience coordinating an entire team as **PM of a 6-person team**.
 
@@ -232,9 +232,9 @@ Of the 21 deliverables, **I wrote 5 as first author**:
 
 These 4 written deliverables (27 pages) are extracted into one file, [`docs/deliverables_authored_by_kim_taekyoung.pdf`](docs/deliverables_authored_by_kim_taekyoung.pdf) (teammate PII masked). The MS Project schedule file is in .mpp format and archived separately; the Gantt chart can be seen in [`assets/screenshots/gantt_slide19.png`](assets/screenshots/gantt_slide19.png).
 
-### Track 3 — Data Preprocessing (Honest Ambiguity)
+### Track 3 — Helping with Data Preprocessing
 
-My code area was **data preprocessing (the DICOM → mesh → vertex `.npy` conversion pipeline)**. [`src/test2.py`](src/test2.py) contains the 12 related functions (247 lines total):
+The completion report states that *"ENG1 and ENG2 implemented the CT preprocessing code using pydicom, numpy, opencv-python and scikit-image."* Along with CT data collection, I did **part of this data preprocessing (DICOM → mesh → vertex `.npy` conversion) together with the engineer teammates**. The 12 preprocessing functions (247 lines total) are in [`src/test2.py`](src/test2.py):
 
 ```
 find_dicom_files       (recursive DICOM file search)
@@ -313,7 +313,7 @@ Key sources cited by this project (presentation slides 7, 22-23):
 
 This project is the point where the *"medical AI"* line was first completed. Where [MedQueue](https://github.com/MoriochoRadio/MedQueue), [SchoolbusRFID](https://github.com/MoriochoRadio/SchoolbusRFID), and [ElderCaringApp](https://github.com/MoriochoRadio/ElderCaringApp) were the *"app"* part of the medical/care domain, T.O.P is the first project where I coordinated a 6-person team as PM and brought the *"AI"* part in, in earnest.
 
-My areas were the PM work — schedule, progress, and task assignment management — and data preprocessing (the DICOM → mesh → vertex `.npy` conversion). The 4-branch hybrid model itself (SpiralNet + PointNet + Transformer + MeshCNN) was designed and trained by ENG1/ENG2, and that fact is automatically fossilized as the author in the training notebook's Colab metadata. I was first author of 5 of the 21 deliverables, and I am recorded as the responsible PM on 143 of the 166 pages (86%).
+My area was the PM work — schedule, progress, and task assignment management — and I helped the engineer teammates with part of the data preprocessing (the DICOM → mesh → vertex `.npy` conversion). The 4-branch hybrid model itself (SpiralNet + PointNet + Transformer + MeshCNN) was designed and trained by ENG1/ENG2, and that fact is automatically fossilized as the author in the training notebook's Colab metadata. I was first author of 5 of the 21 deliverables, and my name appears on 143 of the 166 pages (86%), 129 of them (78%) as the responsible PM.
 
 The gap between 73.1% accuracy and 19.0% negative recall on the 234-case test set lays bare the data imbalance problem of a first undergraduate AI project. In the presentation I acknowledged it myself — *"the data imbalance needs improvement"* — and that awareness of limitations carried over into the next project.
 
