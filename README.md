@@ -6,7 +6,7 @@
 >
 > 환자가 자신의 폐 CT 를 업로드하면 **3D 로 재구성하고 결절 의심 부위를 색으로 표시**해주는 시스템입니다. *"영상 판독까지 평균 수일, 그 사이 환자는 불안 속에 정보 단절을 겪는다"* 는 문제를, 진단 대체가 아닌 *"진단 전후의 공백을 메우는 참고 도구"* 로 풀어보려 한 학부 종합설계 프로젝트입니다. 본인은 6 인 팀 **T.O.P** 의 **PM (Project Manager)** 으로 일정·진척도·업무 분담을 관리하고 데이터 전처리를 담당했습니다. 2025년 1학기 의료IT공학과 *융합설계 및 프로젝트Ⅰ (종합설계)* 의 결과물입니다.
 
-![Status](https://img.shields.io/badge/status-preserved-blue) ![Year](https://img.shields.io/badge/year-2025--1-blue) ![Role](https://img.shields.io/badge/role-PM%20%2B%20Data%20Preprocessing-orange) ![Stack](https://img.shields.io/badge/Python%203.9-PyTorch%20%2B%20Streamlit-success) ![Model](https://img.shields.io/badge/model-SpiralNet%20%2B%20PointNet%20%2B%20Transformer%20%2B%20MeshCNN-red) ![Dataset](https://img.shields.io/badge/dataset-LIDC--IDRI%20(TCIA)-yellow) ![Team](https://img.shields.io/badge/team-T.O.P%20(6%EC%9D%B8)-lightgrey)
+![Status](https://img.shields.io/badge/status-preserved-blue) ![Year](https://img.shields.io/badge/year-2025--1-blue) ![Role](https://img.shields.io/badge/role-PM%20%2B%20Preprocessing%20(assist)-orange) ![Stack](https://img.shields.io/badge/Python%203.9-PyTorch%20%2B%20Streamlit-success) ![Model](https://img.shields.io/badge/model-SpiralNet%20%2B%20PointNet%20%2B%20Transformer%20%2B%20MeshCNN-red) ![Dataset](https://img.shields.io/badge/dataset-LIDC--IDRI%20(TCIA)-yellow) ![Team](https://img.shields.io/badge/team-T.O.P%20(6%EC%9D%B8)-lightgrey)
 
 ![Title](assets/screenshots/title.png)
 
@@ -36,9 +36,9 @@
 | **지도교수** | 송◯◯ 교수님 |
 | **팀** | **T.O.P** (Technology Of Prognosis, *"예측 기술"*) — 6 인 |
 | **팀 구성** | **PM 김태경 (본인)** / CM ◯◯◯ / QA1 ◯◯◯ / QA2 ◯◯◯ / ENG1 ◯◯◯ / ENG2 ◯◯◯ |
-| **본인 (KimTaeKyoung) 역할** | ★ **PM (프로젝트 총괄 · 일정 관리 · 진척도 관리 · 업무 분담) + 데이터 전처리 (DICOM → mesh → vertex)** |
+| **본인 (KimTaeKyoung) 역할** | ★ **PM (프로젝트 총괄 · 일정 관리 · 진척도 관리 · 업무 분담) + CT 데이터 수집 · 전처리 일부 참여** (전처리 코드 구현은 ENG1 · ENG2) |
 | **본인 1차 저자 산출물** | 5 종 — 팀프로젝트 편성서 · 프로젝트 제안서 · 초기 개발 기획서 · 개발 완료 보고서 · MS Project |
-| **AI 모델 / Streamlit UI** | ENG1 / ENG2 메인 (본인 미담당 — 아래 [*본인 기여*](#-본인-기여-kimtaekyoung--pm--데이터-전처리) 참조) |
+| **AI 모델 / Streamlit UI** | ENG1 / ENG2 메인 (본인 미담당 — 아래 [*본인 기여*](#-본인-기여-kimtaekyoung--pm--전처리-참여) 참조) |
 
 > 📌 본 프로젝트는 본인 포트폴리오에서 **"AI" 부분이 처음 완성된 프로젝트**입니다. 이전 [`MedQueue`](https://github.com/MoriochoRadio/MedQueue) (환자 대기) · [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) (어린이 안전) · [`ElderCaringApp`](https://github.com/MoriochoRadio/ElderCaringApp) (노인 케어) 가 *앱·IoT* 였다면, 본 프로젝트는 *첫 본격 딥러닝 의료 영상* 프로젝트이자 *첫 PM 경험* 입니다.
 
@@ -111,7 +111,7 @@
 └────────────────────────────┬────────────────────────────────────┘
                              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  ★ 데이터 전처리 ( 영역, src/test2.py 12 함수 247 줄)            │
+│  데이터 전처리 (src/test2.py 12 함수 247 줄 · ENG 구현, 본인 참여)  │
 │  find_dicom_files → load_scan → get_pixels_hu (HU 변환)           │
 │  → resample (spacing 보정) → segment_lung_mask (marching cubes)   │
 │  → mesh 생성 → vertex 7-feature → .npy                            │
@@ -149,7 +149,7 @@
 
 학습은 클래스 불균형 대응을 위해 `AdaptiveFocalLoss` + Dice Loss + Hard Negative Mining 을 통합한 `HybridLoss` (focal 0.7 / dice 0.3) 를 사용했습니다.
 
-> ⚠ **정직 명시**: 위 모델 구조의 설계·학습은 **ENG1 / ENG2 가 메인으로 담당**했습니다. 본인 (PM) 의 코드 영역은 데이터 전처리였습니다 — 자세한 분담은 아래 [*본인 기여*](#-본인-기여-kimtaekyoung--pm--데이터-전처리) 참조.
+> ⚠ **정직 명시**: 위 모델 구조의 설계·학습은 **ENG1 / ENG2 가 메인으로 담당**했습니다. 본인 (PM) 은 CT 데이터 수집과 전처리 일부에 참여했습니다 — 자세한 분담은 아래 [*본인 기여*](#-본인-기여-kimtaekyoung--pm--전처리-참여) 참조.
 
 ---
 
@@ -178,7 +178,7 @@
 
 - **데이터셋**: [LIDC-IDRI](https://www.cancerimagingarchive.net/collection/lidc-idri/) (Lung Image Database Consortium) — TCIA (The Cancer Imaging Archive) 호스팅, 미국 국립 암 연구소(NCI) 공개
 - **분할**: train : val : test = 8 : 1 : 1
-- **전처리**: DICOM → HU 변환 → 폐 분할 (marching cubes) → 3D mesh → vertex feature `.npy` (★ 본인 영역)
+- **전처리**: DICOM → HU 변환 → 폐 분할 (marching cubes) → 3D mesh → vertex feature `.npy` (ENG1 · ENG2 구현, 본인 일부 참여)
 - **학습**: Google Colab, 46+ epoch ([`notebooks/training_log.txt`](notebooks/training_log.txt) 에 loss/F1 진화 보존)
 
 > 📌 데이터셋은 용량과 라이선스 문제로 레포에 포함하지 않습니다. 위 TCIA 링크에서 직접 다운로드 후 전처리 코드를 실행하세요. 코드 동작 확인용 최소 샘플 한 쌍만 [`data_sample/`](data_sample/) 에 포함 (35 KB).
@@ -198,7 +198,7 @@
 
 ---
 
-## 👤 본인 기여 (KimTaeKyoung · PM + 데이터 전처리)
+## 👤 본인 기여 (KimTaeKyoung · PM + 전처리 참여)
 
 팀 프로젝트이므로 본인이 직접 담당한 부분과 팀원이 담당한 부분을 명확히 구분합니다. 이전 프로젝트들 (MedQueue/SchoolbusRFID/ElderCaringApp) 이 *"엔지니어로서 특정 모듈 담당"* 이었다면, 본 프로젝트는 **6 인 팀의 PM** 으로 팀 전체를 조율한 첫 경험입니다.
 
@@ -231,9 +231,9 @@
 
 이 4 개 문서산출물 27 페이지를 한 파일로 추출한 것이 [`docs/deliverables_authored_by_kim_taekyoung.pdf`](docs/deliverables_authored_by_kim_taekyoung.pdf) 입니다 (팀원 PII 는 마스킹). MS Project 일정 관리 파일은 .mpp 포맷이라 별도 보관했고, 간트차트는 [`assets/screenshots/gantt_slide19.png`](assets/screenshots/gantt_slide19.png) 에서 확인할 수 있습니다.
 
-### 트랙 3 — 데이터 전처리 (정직한 모호함)
+### 트랙 3 — 데이터 전처리 참여
 
-본인의 코드 영역은 **데이터 전처리 (DICOM → mesh → vertex `.npy` 변환 파이프라인)** 였습니다. [`src/test2.py`](src/test2.py) 안에 관련 함수 12 종 (합계 247 줄) 이 있습니다:
+개발 완료 보고서에는 *"ENG1, ENG2가 pydicom, numpy, opencv-python, scikit-image를 사용하여 CT 전처리 코드를 구현"* 했다고 적혀 있습니다. 본인은 CT 데이터 수집과 함께 이 **데이터 전처리 (DICOM → mesh → vertex `.npy` 변환) 일부를 엔지니어 팀원과 함께** 했습니다. 전처리 함수 12 종 (합계 247 줄) 은 [`src/test2.py`](src/test2.py) 에 있습니다:
 
 ```
 find_dicom_files       (DICOM 파일 재귀 검색)
@@ -312,7 +312,7 @@ PM 으로서 팀 전체의 일정과 산출물을 책임지되, AI 모델 학습
 
 이 프로젝트는 *"의료 AI"* 라인이 처음 완성된 시점입니다. 이전 [MedQueue](https://github.com/MoriochoRadio/MedQueue), [SchoolbusRFID](https://github.com/MoriochoRadio/SchoolbusRFID), [ElderCaringApp](https://github.com/MoriochoRadio/ElderCaringApp) 까지는 의료·케어 도메인의 *"앱"* 부분이었다면, T.O.P 는 처음으로 본인이 PM 으로 6명 팀을 조율하며 *"AI"* 부분을 본격적으로 도입한 프로젝트입니다.
 
-본인 영역은 PM 의 일정·진척도·업무 분담 관리, 그리고 데이터 전처리 (DICOM → mesh → vertex `.npy` 변환) 였습니다. 4-branch 하이브리드 모델 (SpiralNet + PointNet + Transformer + MeshCNN) 자체는 ENG1/ENG2 가 설계·학습했고, 그 사실은 학습 노트북의 Colab metadata 에 작성자로 자동 박제되어 있습니다. 본인은 산출물 21 종 중 5 종의 1차 저자였고, 166 페이지 산출물 중 143 페이지 (86%) 에 책임자 PM 으로 기록되어 있습니다. 
+본인 영역은 PM 의 일정·진척도·업무 분담 관리였고, 데이터 전처리 (DICOM → mesh → vertex `.npy` 변환) 는 엔지니어 팀원과 함께 일부 참여했습니다. 4-branch 하이브리드 모델 (SpiralNet + PointNet + Transformer + MeshCNN) 자체는 ENG1/ENG2 가 설계·학습했고, 그 사실은 학습 노트북의 Colab metadata 에 작성자로 자동 박제되어 있습니다. 본인은 산출물 21 종 중 5 종의 1차 저자였고, 166 페이지 산출물 중 143 페이지 (86%) 에 이름이, 129 페이지 (78%) 에 책임자 PM 으로 기록되어 있습니다. 
 
 테스트셋 234건에서 정확도 73.1%, 음성 재현율 19.0% 의 격차는 학부 첫 AI 프로젝트의 데이터 불균형 문제를 그대로 드러냅니다. 발표에서 본인이 직접 *"데이터 불균형 개선 필요"* 라고 인정했고, 이 한계 인식이 다음 프로젝트로 이어졌습니다.
 
